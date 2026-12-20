@@ -4,20 +4,31 @@ import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import IconButton from '@mui/material/IconButton'
+import List from '@mui/material/List'
+import ListSubheader from '@mui/material/ListSubheader'
 import Toolbar from '@mui/material/Toolbar'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
 import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
+import type { PullRequest, PullRequests } from '../github/pullRequests.ts'
+import { PullRequestItem } from './PullRequestItem.tsx'
 
 type SidePanelProps = {
   hasToken: boolean
+  pullRequests?: PullRequests
   loading: boolean
   onRefresh: () => void
   onOpenOptions: () => void
 }
 
-export function SidePanel({ hasToken, loading, onRefresh, onOpenOptions }: SidePanelProps) {
+export function SidePanel({
+  hasToken,
+  pullRequests,
+  loading,
+  onRefresh,
+  onOpenOptions,
+}: SidePanelProps) {
   if (!hasToken) {
     return (
       <Box sx={{ p: 2 }}>
@@ -61,6 +72,34 @@ export function SidePanel({ hasToken, loading, onRefresh, onOpenOptions }: SideP
           </Tooltip>
         </Toolbar>
       </AppBar>
+
+      {pullRequests && (
+        <>
+          <PullRequestList title="自分の PR" pullRequests={pullRequests.authored} />
+          <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} />
+        </>
+      )}
     </>
+  )
+}
+
+type PullRequestListProps = {
+  title: string
+  pullRequests: PullRequest[]
+}
+
+function PullRequestList({ title, pullRequests }: PullRequestListProps) {
+  return (
+    <List
+      subheader={
+        <ListSubheader>
+          {title}（{pullRequests.length}）
+        </ListSubheader>
+      }
+    >
+      {pullRequests.map((pr) => (
+        <PullRequestItem key={pr.id} pullRequest={pr} />
+      ))}
+    </List>
   )
 }
