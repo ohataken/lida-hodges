@@ -123,6 +123,13 @@ export const Loaded = meta.story({
   args: { pullRequests },
 })
 
+export const ChecksExpanded = meta.story({
+  args: { pullRequests },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getAllByRole('button', { name: 'チェックを表示' })[0])
+  },
+})
+
 export const Refreshing = meta.story({
   args: { pullRequests, loading: true },
 })

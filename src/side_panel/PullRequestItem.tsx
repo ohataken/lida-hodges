@@ -1,4 +1,7 @@
+import { useState } from 'react'
 import Chip from '@mui/material/Chip'
+import Collapse from '@mui/material/Collapse'
+import IconButton from '@mui/material/IconButton'
 import Link from '@mui/material/Link'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
@@ -6,6 +9,8 @@ import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
+import ExpandLessIcon from '@mui/icons-material/ExpandLess'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { CheckStateIcon } from '../components/CheckStateIcon.tsx'
 import type { PullRequest } from '../github/pullRequests.ts'
 
@@ -15,11 +20,25 @@ type PullRequestItemProps = {
 }
 
 export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItemProps) {
+  const [open, setOpen] = useState(false)
   const hasChecks = pr.checkCount > 0
 
   return (
     <>
-      <ListItem divider>
+      <ListItem
+        divider
+        secondaryAction={
+          hasChecks && (
+            <IconButton
+              onClick={() => setOpen((current) => !current)}
+              aria-label={open ? 'チェックを隠す' : 'チェックを表示'}
+              aria-expanded={open}
+            >
+              {open ? <ExpandLessIcon /> : <ExpandMoreIcon />}
+            </IconButton>
+          )
+        }
+      >
         <ListItemIcon>
           <CheckStateIcon state={pr.checkState} />
         </ListItemIcon>
@@ -41,7 +60,11 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
           slotProps={{ secondary: { component: 'div' } }}
         />
       </ListItem>
-      {hasChecks && <CheckList pullRequest={pr} />}
+      {hasChecks && (
+        <Collapse in={open} unmountOnExit>
+          <CheckList pullRequest={pr} />
+        </Collapse>
+      )}
     </>
   )
 }
