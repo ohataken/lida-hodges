@@ -5,6 +5,8 @@ import Button from '@mui/material/Button'
 import CircularProgress from '@mui/material/CircularProgress'
 import IconButton from '@mui/material/IconButton'
 import List from '@mui/material/List'
+import ListItem from '@mui/material/ListItem'
+import ListItemText from '@mui/material/ListItemText'
 import ListSubheader from '@mui/material/ListSubheader'
 import Toolbar from '@mui/material/Toolbar'
 import Tooltip from '@mui/material/Tooltip'
@@ -97,9 +99,15 @@ function PullRequestList({ title, pullRequests }: PullRequestListProps) {
         </ListSubheader>
       }
     >
-      {pullRequests.map((pr) => (
-        <PullRequestItem key={pr.id} pullRequest={pr} />
-      ))}
+      {pullRequests.length === 0 ? (
+        <ListItem>
+          <ListItemText secondary="ありません" />
+        </ListItem>
+      ) : (
+        pullRequests.map((pr) => (
+          <PullRequestItem key={pr.id} pullRequest={pr} />
+        ))
+      )}
     </List>
   )
 }

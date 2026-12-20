@@ -68,3 +68,7 @@ export const Loaded = meta.story({
 export const Refreshing = meta.story({
   args: { pullRequests, loading: true },
 })
+
+export const Empty = meta.story({
+  args: { pullRequests: { authored: [], reviewRequested: [] } },
+})
