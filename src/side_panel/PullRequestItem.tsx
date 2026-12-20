@@ -12,20 +12,20 @@ type PullRequestItemProps = {
 
 export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItemProps) {
   return (
-    <ListItem>
+    <ListItem divider>
       <ListItemText
         primary={
-          <Link href={pr.url} target="_blank" rel="noreferrer">
+          <Link href={pr.url} target="_blank" rel="noreferrer" underline="hover" color="inherit">
             {pr.title}
           </Link>
         }
         secondary={
-          <Stack>
+          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
             <span>
               {pr.repository} #{pr.number}
             </span>
             {showAuthor && pr.author && <span>@{pr.author}</span>}
-            {pr.isDraft && <Chip label="Draft" />}
+            {pr.isDraft && <Chip label="Draft" size="small" variant="outlined" />}
           </Stack>
         }
         slotProps={{ secondary: { component: 'div' } }}
