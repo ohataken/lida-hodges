@@ -81,7 +81,7 @@ export function SidePanel({
           <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} />
         </>
       ) : (
-        <Box>
+        <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
           <CircularProgress />
         </Box>
       )}
@@ -97,14 +97,16 @@ type PullRequestListProps = {
 function PullRequestList({ title, pullRequests }: PullRequestListProps) {
   return (
     <List
+      dense
+      disablePadding
       subheader={
-        <ListSubheader>
+        <ListSubheader disableSticky sx={{ borderBottom: 1, borderColor: 'divider' }}>
           {title}（{pullRequests.length}）
         </ListSubheader>
       }
     >
       {pullRequests.length === 0 ? (
-        <ListItem>
+        <ListItem divider>
           <ListItemText secondary="ありません" />
         </ListItem>
       ) : (
