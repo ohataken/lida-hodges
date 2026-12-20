@@ -11,6 +11,7 @@ type SavedToken =
   | { status: 'none' }
   | { status: 'checking' }
   | { status: 'valid'; login: string }
+  | { status: 'invalid'; error: string }
 
 type OptionsProps = {
   savedToken?: SavedToken
@@ -66,6 +67,12 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
       return (
         <Alert severity="success">
           @{savedToken.login} のトークンを保存しています。
+        </Alert>
+      )
+    case 'invalid':
+      return (
+        <Alert severity="error">
+          保存されているトークンで GitHub に接続できません。{savedToken.error}
         </Alert>
       )
   }

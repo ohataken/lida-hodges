@@ -40,6 +40,10 @@ export const Saved = meta.story({
   args: { savedToken: { status: 'valid', login: 'alice' } },
 })
 
+export const Invalid = meta.story({
+  args: { savedToken: { status: 'invalid', error: 'トークンが無効か、期限が切れています。' } },
+})
+
 export const Saving = meta.story({
   args: { tokenInput: 'dummy-token', saving: true },
 })
