@@ -18,13 +18,16 @@ const meta = preview.meta({
   ],
   args: {
     hasToken: true,
+    loading: false,
     onRefresh: fn(),
     onOpenOptions: fn(),
   },
 })
 
-export const Default = meta.story()
-
 export const NoToken = meta.story({
   args: { hasToken: false },
+})
+
+export const Loading = meta.story({
+  args: { loading: true },
 })

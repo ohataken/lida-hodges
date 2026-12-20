@@ -2,6 +2,7 @@ import Alert from '@mui/material/Alert'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
 import IconButton from '@mui/material/IconButton'
 import Toolbar from '@mui/material/Toolbar'
 import Tooltip from '@mui/material/Tooltip'
@@ -11,11 +12,12 @@ import SettingsIcon from '@mui/icons-material/Settings'
 
 type SidePanelProps = {
   hasToken: boolean
+  loading: boolean
   onRefresh: () => void
   onOpenOptions: () => void
 }
 
-export function SidePanel({ hasToken, onRefresh, onOpenOptions }: SidePanelProps) {
+export function SidePanel({ hasToken, loading, onRefresh, onOpenOptions }: SidePanelProps) {
   if (!hasToken) {
     return (
       <Box sx={{ p: 2 }}>
@@ -41,9 +43,11 @@ export function SidePanel({ hasToken, onRefresh, onOpenOptions }: SidePanelProps
             Pull requests
           </Typography>
           <Tooltip title="今すぐ更新">
-            <IconButton onClick={onRefresh} aria-label="今すぐ更新">
-              <RefreshIcon />
-            </IconButton>
+            <span>
+              <IconButton onClick={onRefresh} disabled={loading} aria-label="今すぐ更新">
+                {loading ? <CircularProgress /> : <RefreshIcon />}
+              </IconButton>
+            </span>
           </Tooltip>
           <Tooltip title="設定">
             <IconButton onClick={onOpenOptions} aria-label="設定">
