@@ -38,6 +38,7 @@ export function Options({
         </Typography>
         {savedToken && <TokenStatus savedToken={savedToken} />}
         <TokenForm
+          hasToken={!!savedToken && savedToken.status !== 'none'}
           value={tokenInput}
           saving={saving}
           error={saveError}
@@ -79,6 +80,7 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
 }
 
 type TokenFormProps = {
+  hasToken: boolean
   value: string
   saving: boolean
   error: string | undefined
@@ -86,7 +88,7 @@ type TokenFormProps = {
   onSubmit: () => void
 }
 
-function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps) {
+function TokenForm({ hasToken, value, saving, error, onChange, onSubmit }: TokenFormProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (value.trim()) onSubmit()
@@ -96,7 +98,7 @@ function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps)
     <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
       <TextField
         type="password"
-        label="トークン"
+        label={hasToken ? '新しいトークン' : 'トークン'}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="off"
