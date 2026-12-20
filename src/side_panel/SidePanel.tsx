@@ -13,7 +13,7 @@ type SidePanelProps = {
 export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
   if (!hasToken) {
     return (
-      <Box>
+      <Box sx={{ p: 2 }}>
         <Alert
           severity="info"
           action={
