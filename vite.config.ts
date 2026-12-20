@@ -11,6 +11,11 @@ export default defineConfig({
         side_panel: resolve(import.meta.dirname, 'pages/side_panel/index.html'),
         options: resolve(import.meta.dirname, 'pages/options/index.html'),
         popup: resolve(import.meta.dirname, 'pages/popup/index.html'),
+        background: resolve(import.meta.dirname, 'src/background.ts'),
+      },
+      output: {
+        entryFileNames: (chunk) =>
+          chunk.name === 'background' ? 'background.js' : 'assets/[name]-[hash].js',
       },
     },
   },
