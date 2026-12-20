@@ -1,8 +1,33 @@
+import Alert from '@mui/material/Alert'
 import AppBar from '@mui/material/AppBar'
+import Box from '@mui/material/Box'
+import Button from '@mui/material/Button'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 
-export function SidePanel() {
+type SidePanelProps = {
+  hasToken: boolean
+  onOpenOptions: () => void
+}
+
+export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
+  if (!hasToken) {
+    return (
+      <Box>
+        <Alert
+          severity="info"
+          action={
+            <Button onClick={onOpenOptions}>
+              設定を開く
+            </Button>
+          }
+        >
+          GitHub のトークンが設定されていません。
+        </Alert>
+      </Box>
+    )
+  }
+
   return (
     <>
       <AppBar>
