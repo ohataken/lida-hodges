@@ -1,12 +1,15 @@
 import type { FormEvent } from 'react'
 import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
 import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
-type SavedToken = { status: 'none' }
+type SavedToken =
+  | { status: 'none' }
+  | { status: 'checking' }
 
 type OptionsProps = {
   savedToken?: SavedToken
@@ -52,6 +55,12 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
   switch (savedToken.status) {
     case 'none':
       return <Alert severity="info">トークンはまだ保存されていません。</Alert>
+    case 'checking':
+      return (
+        <Alert severity="info" icon={<CircularProgress />}>
+          保存されているトークンを確かめています。
+        </Alert>
+      )
   }
 }
 

@@ -32,6 +32,10 @@ const meta = preview.meta({
 
 export const NoToken = meta.story()
 
+export const Checking = meta.story({
+  args: { savedToken: { status: 'checking' } },
+})
+
 export const Saving = meta.story({
   args: { tokenInput: 'dummy-token', saving: true },
 })
