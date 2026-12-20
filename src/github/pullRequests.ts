@@ -25,4 +25,5 @@ export type PullRequest = {
 export type PullRequests = {
   authored: PullRequest[]
   reviewRequested: PullRequest[]
+  errors: string[]
 }
