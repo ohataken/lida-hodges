@@ -15,6 +15,7 @@ const meta = preview.meta({
     saving: false,
     onTokenInputChange: fn(),
     onSave: fn(),
+    onRemove: fn(),
   },
   render: function Render(args) {
     const [, updateArgs] = useArgs()
