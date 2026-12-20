@@ -1,3 +1,3 @@
 export function Popup() {
-  return null
+  return <h1>Popup</h1>
 }

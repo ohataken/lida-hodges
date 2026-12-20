@@ -1,3 +1,5 @@
+import { Popup } from './Popup.tsx'
+
 export function PopupContainer() {
-  return null
+  return <Popup />
 }
