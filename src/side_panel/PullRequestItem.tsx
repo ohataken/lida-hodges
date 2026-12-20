@@ -1,3 +1,4 @@
+import Link from '@mui/material/Link'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
 import type { PullRequest } from '../github/pullRequests.ts'
@@ -9,7 +10,13 @@ type PullRequestItemProps = {
 export function PullRequestItem({ pullRequest: pr }: PullRequestItemProps) {
   return (
     <ListItem>
-      <ListItemText primary={pr.title} />
+      <ListItemText
+        primary={
+          <Link href={pr.url} target="_blank" rel="noreferrer">
+            {pr.title}
+          </Link>
+        }
+      />
     </ListItem>
   )
 }

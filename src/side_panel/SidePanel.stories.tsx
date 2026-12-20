@@ -8,14 +8,17 @@ const authored: PullRequest[] = [
   {
     id: 'pr-42',
     title: 'サイドパネルに PR の一覧を出す',
+    url: 'https://github.com/example/web/pull/42',
   },
   {
     id: 'pr-41',
     title: 'オプションページでトークンを保存する',
+    url: 'https://github.com/example/web/pull/41',
   },
   {
     id: 'pr-7',
     title: 'README を書き直す',
+    url: 'https://github.com/example/api/pull/7',
   },
 ]
 
@@ -23,10 +26,12 @@ const reviewRequested: PullRequest[] = [
   {
     id: 'pr-128',
     title: '依存パッケージをまとめて更新する',
+    url: 'https://github.com/example/api/pull/128',
   },
   {
     id: 'pr-3',
     title: '誤字を直す',
+    url: 'https://github.com/example/docs/pull/3',
   },
 ]
 
