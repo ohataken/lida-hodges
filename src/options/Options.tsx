@@ -21,9 +21,9 @@ export function Options({
   onSave,
 }: OptionsProps) {
   return (
-    <Container>
-      <Stack>
-        <Typography component="h1">
+    <Container maxWidth="sm" sx={{ py: 4 }}>
+      <Stack spacing={2}>
+        <Typography variant="h5" component="h1">
           GitHub のトークン
         </Typography>
         <TokenForm
@@ -53,7 +53,7 @@ function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps)
   }
 
   return (
-    <Stack component="form" onSubmit={handleSubmit} noValidate>
+    <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
       <TextField
         type="password"
         label="トークン"
@@ -62,10 +62,11 @@ function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps)
         autoComplete="off"
         error={!!error}
         helperText={error}
+        fullWidth
         slotProps={{ htmlInput: { spellCheck: false } }}
       />
       <div>
-        <Button type="submit" disabled={saving || !value.trim()}>
+        <Button type="submit" variant="contained" disabled={saving || !value.trim()}>
           {saving ? '確かめています' : '確かめて保存'}
         </Button>
       </div>
