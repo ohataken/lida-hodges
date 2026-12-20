@@ -1,3 +1,3 @@
 export function SidePanel() {
-  return null
+  return <h1>Side Panel</h1>
 }

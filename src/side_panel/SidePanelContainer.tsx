@@ -1,3 +1,5 @@
+import { SidePanel } from './SidePanel.tsx'
+
 export function SidePanelContainer() {
-  return null
+  return <SidePanel />
 }
