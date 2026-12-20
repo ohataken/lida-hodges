@@ -78,12 +78,12 @@ export function SidePanel({
       </AppBar>
 
       {error && (
-        <Alert severity="error">
+        <Alert severity="error" sx={{ m: 1.5 }}>
           {error}
         </Alert>
       )}
       {pullRequests && pullRequests.errors.length > 0 && (
-        <Alert severity="warning">
+        <Alert severity="warning" sx={{ m: 1.5, whiteSpace: 'pre-line' }}>
           一部の PR を取得できませんでした。
           {'\n'}
           {[...new Set(pullRequests.errors)].join('\n')}
