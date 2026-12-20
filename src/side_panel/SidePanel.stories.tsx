@@ -13,6 +13,7 @@ const authored: PullRequest[] = [
     isDraft: false,
     author: 'alice',
     repository: 'example/web',
+    checkState: 'failure',
   },
   {
     id: 'pr-41',
@@ -22,6 +23,7 @@ const authored: PullRequest[] = [
     isDraft: true,
     author: 'alice',
     repository: 'example/web',
+    checkState: 'pending',
   },
   {
     id: 'pr-7',
@@ -31,6 +33,7 @@ const authored: PullRequest[] = [
     isDraft: false,
     author: 'alice',
     repository: 'example/api',
+    checkState: 'success',
   },
 ]
 
@@ -43,6 +46,7 @@ const reviewRequested: PullRequest[] = [
     isDraft: false,
     author: 'bob',
     repository: 'example/api',
+    checkState: 'success',
   },
   {
     id: 'pr-3',
@@ -52,6 +56,7 @@ const reviewRequested: PullRequest[] = [
     isDraft: false,
     author: 'carol',
     repository: 'example/docs',
+    checkState: undefined,
   },
 ]
 

@@ -10,6 +10,7 @@ export type PullRequest = {
   isDraft: boolean
   author: string | undefined
   repository: string
+  checkState: CheckState | undefined
 }
 
 export type PullRequests = {

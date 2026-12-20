@@ -1,8 +1,10 @@
 import Chip from '@mui/material/Chip'
 import Link from '@mui/material/Link'
 import ListItem from '@mui/material/ListItem'
+import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
+import { CheckStateIcon } from '../components/CheckStateIcon.tsx'
 import type { PullRequest } from '../github/pullRequests.ts'
 
 type PullRequestItemProps = {
@@ -13,6 +15,9 @@ type PullRequestItemProps = {
 export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItemProps) {
   return (
     <ListItem divider>
+      <ListItemIcon>
+        <CheckStateIcon state={pr.checkState} />
+      </ListItemIcon>
       <ListItemText
         primary={
           <Link href={pr.url} target="_blank" rel="noreferrer" underline="hover" color="inherit">
