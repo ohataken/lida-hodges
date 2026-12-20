@@ -86,7 +86,7 @@ export function SidePanel({
         <Alert severity="warning">
           一部の PR を取得できませんでした。
           {'\n'}
-          {pullRequests.errors.join('\n')}
+          {[...new Set(pullRequests.errors)].join('\n')}
         </Alert>
       )}
 
