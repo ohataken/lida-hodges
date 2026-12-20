@@ -1,11 +1,15 @@
 import type { FormEvent } from 'react'
+import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
+type SavedToken = { status: 'none' }
+
 type OptionsProps = {
+  savedToken?: SavedToken
   tokenInput: string
   saving: boolean
   saveError?: string
@@ -14,6 +18,7 @@ type OptionsProps = {
 }
 
 export function Options({
+  savedToken,
   tokenInput,
   saving,
   saveError,
@@ -26,6 +31,7 @@ export function Options({
         <Typography variant="h5" component="h1">
           GitHub のトークン
         </Typography>
+        {savedToken && <TokenStatus savedToken={savedToken} />}
         <TokenForm
           value={tokenInput}
           saving={saving}
@@ -36,6 +42,17 @@ export function Options({
       </Stack>
     </Container>
   )
+}
+
+type TokenStatusProps = {
+  savedToken: SavedToken
+}
+
+function TokenStatus({ savedToken }: TokenStatusProps) {
+  switch (savedToken.status) {
+    case 'none':
+      return <Alert severity="info">トークンはまだ保存されていません。</Alert>
+  }
 }
 
 type TokenFormProps = {
