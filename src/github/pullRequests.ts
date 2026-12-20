@@ -1,4 +1,4 @@
-export type CheckState = unknown
+export type CheckState = 'success' | 'failure' | 'pending' | 'neutral'
 
 export type Check = unknown
 
