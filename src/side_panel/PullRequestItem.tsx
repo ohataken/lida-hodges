@@ -47,6 +47,8 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
 }
 
 function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
+  const hidden = pr.checkCount - pr.checks.length
+
   return (
     <List>
       {pr.checks.map((check) => (
@@ -67,6 +69,16 @@ function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
           />
         </ListItemButton>
       ))}
+      {hidden > 0 && (
+        <ListItemButton
+          component="a"
+          href={`${pr.url}/checks`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <ListItemText secondary={`ほか ${hidden} 件を GitHub で見る`} />
+        </ListItemButton>
+      )}
     </List>
   )
 }
