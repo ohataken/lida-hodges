@@ -59,7 +59,7 @@ type TokenStatusProps = {
 
 function TokenStatus({ savedToken, onRemove }: TokenStatusProps) {
   const removeButton = (
-    <Button onClick={onRemove}>
+    <Button color="inherit" size="small" onClick={onRemove}>
       削除
     </Button>
   )
