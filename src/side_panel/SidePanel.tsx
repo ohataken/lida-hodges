@@ -6,14 +6,16 @@ import IconButton from '@mui/material/IconButton'
 import Toolbar from '@mui/material/Toolbar'
 import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
+import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
 
 type SidePanelProps = {
   hasToken: boolean
+  onRefresh: () => void
   onOpenOptions: () => void
 }
 
-export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
+export function SidePanel({ hasToken, onRefresh, onOpenOptions }: SidePanelProps) {
   if (!hasToken) {
     return (
       <Box sx={{ p: 2 }}>
@@ -38,6 +40,11 @@ export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
           <Typography component="h1">
             Pull requests
           </Typography>
+          <Tooltip title="今すぐ更新">
+            <IconButton onClick={onRefresh} aria-label="今すぐ更新">
+              <RefreshIcon />
+            </IconButton>
+          </Tooltip>
           <Tooltip title="設定">
             <IconButton onClick={onOpenOptions} aria-label="設定">
               <SettingsIcon />

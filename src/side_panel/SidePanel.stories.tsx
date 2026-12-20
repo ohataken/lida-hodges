@@ -18,6 +18,7 @@ const meta = preview.meta({
   ],
   args: {
     hasToken: true,
+    onRefresh: fn(),
     onOpenOptions: fn(),
   },
 })
