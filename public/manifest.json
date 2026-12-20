@@ -8,5 +8,6 @@
   ],
   "side_panel": {
     "default_path": "pages/side_panel/index.html"
-  }
+  },
+  "options_page": "pages/options/index.html"
 }
