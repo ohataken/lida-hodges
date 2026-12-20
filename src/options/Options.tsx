@@ -1,3 +1,3 @@
 export function Options() {
-  return null
+  return <h1>Options</h1>
 }
