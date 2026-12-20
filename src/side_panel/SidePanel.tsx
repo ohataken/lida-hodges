@@ -37,21 +37,26 @@ export function SidePanel({ hasToken, loading, onRefresh, onOpenOptions }: SideP
 
   return (
     <>
-      <AppBar>
-        <Toolbar>
-          <Typography component="h1">
+      <AppBar
+        position="sticky"
+        color="default"
+        elevation={0}
+        sx={{ borderBottom: 1, borderColor: 'divider' }}
+      >
+        <Toolbar variant="dense" disableGutters sx={{ px: 1.5, gap: 0.5 }}>
+          <Typography variant="subtitle1" component="h1" noWrap sx={{ flexGrow: 1, fontWeight: 600 }}>
             Pull requests
           </Typography>
           <Tooltip title="今すぐ更新">
             <span>
-              <IconButton onClick={onRefresh} disabled={loading} aria-label="今すぐ更新">
-                {loading ? <CircularProgress /> : <RefreshIcon />}
+              <IconButton size="small" onClick={onRefresh} disabled={loading} aria-label="今すぐ更新">
+                {loading ? <CircularProgress size={18} /> : <RefreshIcon fontSize="small" />}
               </IconButton>
             </span>
           </Tooltip>
           <Tooltip title="設定">
-            <IconButton onClick={onOpenOptions} aria-label="設定">
-              <SettingsIcon />
+            <IconButton size="small" onClick={onOpenOptions} aria-label="設定">
+              <SettingsIcon fontSize="small" />
             </IconButton>
           </Tooltip>
         </Toolbar>
