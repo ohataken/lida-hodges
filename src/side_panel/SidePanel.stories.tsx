@@ -1,8 +1,17 @@
 import Box from '@mui/material/Box'
 import { fn } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
-import type { PullRequest, PullRequests } from '../github/pullRequests.ts'
+import type { Check, PullRequest, PullRequests } from '../github/pullRequests.ts'
 import { SidePanel } from './SidePanel.tsx'
+
+const check = (id: string, workflow: string | undefined, name: string, state: Check['state'], label: string): Check => ({
+  id,
+  name,
+  workflow,
+  state,
+  label,
+  url: `https://github.com/example/web/actions/runs/${id}`,
+})
 
 const authored: PullRequest[] = [
   {
@@ -14,6 +23,13 @@ const authored: PullRequest[] = [
     author: 'alice',
     repository: 'example/web',
     checkState: 'failure',
+    checks: [
+      check('1', 'CI', 'test', 'failure', '失敗'),
+      check('2', 'CI', 'build', 'pending', '実行中'),
+      check('3', 'CI', 'lint', 'success', '成功'),
+      check('4', 'Preview', 'deploy', 'neutral', 'スキップ'),
+    ],
+    checkCount: 4,
   },
   {
     id: 'pr-41',
@@ -24,6 +40,8 @@ const authored: PullRequest[] = [
     author: 'alice',
     repository: 'example/web',
     checkState: 'pending',
+    checks: [check('5', 'CI', 'test', 'pending', 'キュー待ち'), check('6', 'CI', 'lint', 'success', '成功')],
+    checkCount: 2,
   },
   {
     id: 'pr-7',
@@ -34,6 +52,8 @@ const authored: PullRequest[] = [
     author: 'alice',
     repository: 'example/api',
     checkState: 'success',
+    checks: [check('7', undefined, 'ci/circleci: test', 'success', '成功')],
+    checkCount: 1,
   },
 ]
 
@@ -47,6 +67,12 @@ const reviewRequested: PullRequest[] = [
     author: 'bob',
     repository: 'example/api',
     checkState: 'success',
+    checks: [
+      check('8', 'CI', 'test (node 22)', 'success', '成功'),
+      check('9', 'CI', 'test (node 24)', 'success', '成功'),
+      check('10', 'CI', 'lint', 'success', '成功'),
+    ],
+    checkCount: 120,
   },
   {
     id: 'pr-3',
@@ -57,6 +83,8 @@ const reviewRequested: PullRequest[] = [
     author: 'carol',
     repository: 'example/docs',
     checkState: undefined,
+    checks: [],
+    checkCount: 0,
   },
 ]
 

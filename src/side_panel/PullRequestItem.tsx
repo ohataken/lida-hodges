@@ -1,6 +1,8 @@
 import Chip from '@mui/material/Chip'
 import Link from '@mui/material/Link'
+import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
+import ListItemButton from '@mui/material/ListItemButton'
 import ListItemIcon from '@mui/material/ListItemIcon'
 import ListItemText from '@mui/material/ListItemText'
 import Stack from '@mui/material/Stack'
@@ -13,28 +15,58 @@ type PullRequestItemProps = {
 }
 
 export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItemProps) {
+  const hasChecks = pr.checkCount > 0
+
   return (
-    <ListItem divider>
-      <ListItemIcon>
-        <CheckStateIcon state={pr.checkState} />
-      </ListItemIcon>
-      <ListItemText
-        primary={
-          <Link href={pr.url} target="_blank" rel="noreferrer" underline="hover" color="inherit">
-            {pr.title}
-          </Link>
-        }
-        secondary={
-          <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
-            <span>
-              {pr.repository} #{pr.number}
-            </span>
-            {showAuthor && pr.author && <span>@{pr.author}</span>}
-            {pr.isDraft && <Chip label="Draft" size="small" variant="outlined" />}
-          </Stack>
-        }
-        slotProps={{ secondary: { component: 'div' } }}
-      />
-    </ListItem>
+    <>
+      <ListItem divider>
+        <ListItemIcon>
+          <CheckStateIcon state={pr.checkState} />
+        </ListItemIcon>
+        <ListItemText
+          primary={
+            <Link href={pr.url} target="_blank" rel="noreferrer" underline="hover" color="inherit">
+              {pr.title}
+            </Link>
+          }
+          secondary={
+            <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', alignItems: 'center' }}>
+              <span>
+                {pr.repository} #{pr.number}
+              </span>
+              {showAuthor && pr.author && <span>@{pr.author}</span>}
+              {pr.isDraft && <Chip label="Draft" size="small" variant="outlined" />}
+            </Stack>
+          }
+          slotProps={{ secondary: { component: 'div' } }}
+        />
+      </ListItem>
+      {hasChecks && <CheckList pullRequest={pr} />}
+    </>
+  )
+}
+
+function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
+  return (
+    <List>
+      {pr.checks.map((check) => (
+        <ListItemButton
+          key={check.id}
+          component="a"
+          href={check.url}
+          target="_blank"
+          rel="noreferrer"
+          disabled={!check.url}
+        >
+          <ListItemIcon>
+            <CheckStateIcon state={check.state} />
+          </ListItemIcon>
+          <ListItemText
+            primary={check.workflow ? `${check.workflow} / ${check.name}` : check.name}
+            secondary={check.label}
+          />
+        </ListItemButton>
+      ))}
+    </List>
   )
 }
