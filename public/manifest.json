@@ -9,5 +9,8 @@
   "side_panel": {
     "default_path": "pages/side_panel/index.html"
   },
-  "options_page": "pages/options/index.html"
+  "options_page": "pages/options/index.html",
+  "action": {
+    "default_popup": "pages/popup/index.html"
+  }
 }
