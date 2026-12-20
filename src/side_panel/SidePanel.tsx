@@ -17,7 +17,7 @@ export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
         <Alert
           severity="info"
           action={
-            <Button onClick={onOpenOptions}>
+            <Button color="inherit" size="small" onClick={onOpenOptions} sx={{ whiteSpace: 'nowrap' }}>
               設定を開く
             </Button>
           }
