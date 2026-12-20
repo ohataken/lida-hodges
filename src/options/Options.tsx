@@ -1,3 +1,4 @@
+import type { FormEvent } from 'react'
 import Button from '@mui/material/Button'
 import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
@@ -6,14 +7,18 @@ import Typography from '@mui/material/Typography'
 
 type OptionsProps = {
   tokenInput: string
+  saving: boolean
   saveError?: string
   onTokenInputChange: (value: string) => void
+  onSave: () => void
 }
 
 export function Options({
   tokenInput,
+  saving,
   saveError,
   onTokenInputChange,
+  onSave,
 }: OptionsProps) {
   return (
     <Container>
@@ -23,8 +28,10 @@ export function Options({
         </Typography>
         <TokenForm
           value={tokenInput}
+          saving={saving}
           error={saveError}
           onChange={onTokenInputChange}
+          onSubmit={onSave}
         />
       </Stack>
     </Container>
@@ -33,13 +40,20 @@ export function Options({
 
 type TokenFormProps = {
   value: string
+  saving: boolean
   error: string | undefined
   onChange: (value: string) => void
+  onSubmit: () => void
 }
 
-function TokenForm({ value, error, onChange }: TokenFormProps) {
+function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps) {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (value.trim()) onSubmit()
+  }
+
   return (
-    <Stack component="form" noValidate>
+    <Stack component="form" onSubmit={handleSubmit} noValidate>
       <TextField
         type="password"
         label="トークン"
@@ -51,8 +65,8 @@ function TokenForm({ value, error, onChange }: TokenFormProps) {
         slotProps={{ htmlInput: { spellCheck: false } }}
       />
       <div>
-        <Button type="submit">
-          確かめて保存
+        <Button type="submit" disabled={saving || !value.trim()}>
+          {saving ? '確かめています' : '確かめて保存'}
         </Button>
       </div>
     </Stack>

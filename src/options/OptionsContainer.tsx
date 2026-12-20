@@ -4,7 +4,9 @@ export function OptionsContainer() {
   return (
     <Options
       tokenInput=""
+      saving={false}
       onTokenInputChange={() => {}}
+      onSave={() => {}}
     />
   )
 }
