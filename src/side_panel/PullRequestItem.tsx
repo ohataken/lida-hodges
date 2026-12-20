@@ -12,7 +12,7 @@ import Stack from '@mui/material/Stack'
 import ExpandLessIcon from '@mui/icons-material/ExpandLess'
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import { CheckStateIcon } from '../components/CheckStateIcon.tsx'
-import type { PullRequest } from '../github/pullRequests.ts'
+import type { Check, CheckState, PullRequest } from '../github/pullRequests.ts'
 
 type PullRequestItemProps = {
   pullRequest: PullRequest
@@ -54,6 +54,7 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
                 {pr.repository} #{pr.number}
               </span>
               {showAuthor && pr.author && <span>@{pr.author}</span>}
+              {hasChecks && <span>{summarize(pr.checks)}</span>}
               {pr.isDraft && <Chip label="Draft" size="small" variant="outlined" />}
             </Stack>
           }
@@ -104,4 +105,17 @@ function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
       )}
     </List>
   )
+}
+
+const SUMMARY_LABELS: [CheckState, string][] = [
+  ['failure', '失敗'],
+  ['pending', '進行中'],
+  ['success', '成功'],
+]
+
+function summarize(checks: Check[]): string {
+  return SUMMARY_LABELS.flatMap(([state, label]) => {
+    const count = checks.filter((check) => check.state === state).length
+    return count ? [`${label} ${count}`] : []
+  }).join('・')
 }
