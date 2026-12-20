@@ -9,6 +9,7 @@ export default defineConfig({
     rolldownOptions: {
       input: {
         side_panel: resolve(import.meta.dirname, 'pages/side_panel/index.html'),
+        options: resolve(import.meta.dirname, 'pages/options/index.html'),
       },
     },
   },
