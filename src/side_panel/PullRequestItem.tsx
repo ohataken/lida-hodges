@@ -1,3 +1,4 @@
+import Chip from '@mui/material/Chip'
 import Link from '@mui/material/Link'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
@@ -24,6 +25,7 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
               {pr.repository} #{pr.number}
             </span>
             {showAuthor && pr.author && <span>@{pr.author}</span>}
+            {pr.isDraft && <Chip label="Draft" />}
           </Stack>
         }
         slotProps={{ secondary: { component: 'div' } }}
