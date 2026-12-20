@@ -75,11 +75,15 @@ export function SidePanel({
         </Toolbar>
       </AppBar>
 
-      {pullRequests && (
+      {pullRequests ? (
         <>
           <PullRequestList title="自分の PR" pullRequests={pullRequests.authored} />
           <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} />
         </>
+      ) : (
+        <Box>
+          <CircularProgress />
+        </Box>
       )}
     </>
   )
