@@ -1,6 +1,7 @@
 import Link from '@mui/material/Link'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
+import Stack from '@mui/material/Stack'
 import type { PullRequest } from '../github/pullRequests.ts'
 
 type PullRequestItemProps = {
@@ -16,6 +17,14 @@ export function PullRequestItem({ pullRequest: pr }: PullRequestItemProps) {
             {pr.title}
           </Link>
         }
+        secondary={
+          <Stack>
+            <span>
+              {pr.repository} #{pr.number}
+            </span>
+          </Stack>
+        }
+        slotProps={{ secondary: { component: 'div' } }}
       />
     </ListItem>
   )

@@ -7,31 +7,41 @@ import { SidePanel } from './SidePanel.tsx'
 const authored: PullRequest[] = [
   {
     id: 'pr-42',
+    number: 42,
     title: 'サイドパネルに PR の一覧を出す',
     url: 'https://github.com/example/web/pull/42',
+    repository: 'example/web',
   },
   {
     id: 'pr-41',
+    number: 41,
     title: 'オプションページでトークンを保存する',
     url: 'https://github.com/example/web/pull/41',
+    repository: 'example/web',
   },
   {
     id: 'pr-7',
+    number: 7,
     title: 'README を書き直す',
     url: 'https://github.com/example/api/pull/7',
+    repository: 'example/api',
   },
 ]
 
 const reviewRequested: PullRequest[] = [
   {
     id: 'pr-128',
+    number: 128,
     title: '依存パッケージをまとめて更新する',
     url: 'https://github.com/example/api/pull/128',
+    repository: 'example/api',
   },
   {
     id: 'pr-3',
+    number: 3,
     title: '誤字を直す',
     url: 'https://github.com/example/docs/pull/3',
+    repository: 'example/docs',
   },
 ]
 
