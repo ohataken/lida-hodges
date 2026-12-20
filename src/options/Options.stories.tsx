@@ -1,3 +1,4 @@
+import { useArgs } from 'storybook/preview-api'
 import { fn } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Options } from './Options.tsx'
@@ -13,6 +14,18 @@ const meta = preview.meta({
     saving: false,
     onTokenInputChange: fn(),
     onSave: fn(),
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <Options
+        {...args}
+        onTokenInputChange={(tokenInput) => {
+          args.onTokenInputChange(tokenInput)
+          updateArgs({ tokenInput })
+        }}
+      />
+    )
   },
 })
 
