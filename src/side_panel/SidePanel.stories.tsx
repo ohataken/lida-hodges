@@ -10,6 +10,7 @@ const authored: PullRequest[] = [
     number: 42,
     title: 'サイドパネルに PR の一覧を出す',
     url: 'https://github.com/example/web/pull/42',
+    author: 'alice',
     repository: 'example/web',
   },
   {
@@ -17,6 +18,7 @@ const authored: PullRequest[] = [
     number: 41,
     title: 'オプションページでトークンを保存する',
     url: 'https://github.com/example/web/pull/41',
+    author: 'alice',
     repository: 'example/web',
   },
   {
@@ -24,6 +26,7 @@ const authored: PullRequest[] = [
     number: 7,
     title: 'README を書き直す',
     url: 'https://github.com/example/api/pull/7',
+    author: 'alice',
     repository: 'example/api',
   },
 ]
@@ -34,6 +37,7 @@ const reviewRequested: PullRequest[] = [
     number: 128,
     title: '依存パッケージをまとめて更新する',
     url: 'https://github.com/example/api/pull/128',
+    author: 'bob',
     repository: 'example/api',
   },
   {
@@ -41,6 +45,7 @@ const reviewRequested: PullRequest[] = [
     number: 3,
     title: '誤字を直す',
     url: 'https://github.com/example/docs/pull/3',
+    author: 'carol',
     repository: 'example/docs',
   },
 ]

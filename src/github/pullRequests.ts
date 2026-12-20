@@ -3,6 +3,7 @@ export type PullRequest = {
   number: number
   title: string
   url: string
+  author: string | undefined
   repository: string
 }
 

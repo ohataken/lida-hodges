@@ -6,9 +6,10 @@ import type { PullRequest } from '../github/pullRequests.ts'
 
 type PullRequestItemProps = {
   pullRequest: PullRequest
+  showAuthor: boolean
 }
 
-export function PullRequestItem({ pullRequest: pr }: PullRequestItemProps) {
+export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItemProps) {
   return (
     <ListItem>
       <ListItemText
@@ -22,6 +23,7 @@ export function PullRequestItem({ pullRequest: pr }: PullRequestItemProps) {
             <span>
               {pr.repository} #{pr.number}
             </span>
+            {showAuthor && pr.author && <span>@{pr.author}</span>}
           </Stack>
         }
         slotProps={{ secondary: { component: 'div' } }}
