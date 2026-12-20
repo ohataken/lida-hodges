@@ -26,10 +26,13 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
   return (
     <>
       <ListItem
-        divider
+        divider={!open}
+        alignItems="flex-start"
         secondaryAction={
           hasChecks && (
             <IconButton
+              edge="end"
+              size="small"
               onClick={() => setOpen((current) => !current)}
               aria-label={open ? 'チェックを隠す' : 'チェックを表示'}
               aria-expanded={open}
@@ -39,7 +42,7 @@ export function PullRequestItem({ pullRequest: pr, showAuthor }: PullRequestItem
           )
         }
       >
-        <ListItemIcon>
+        <ListItemIcon sx={{ minWidth: 32, mt: 0.75 }}>
           <CheckStateIcon state={pr.checkState} />
         </ListItemIcon>
         <ListItemText
@@ -74,7 +77,7 @@ function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
   const hidden = pr.checkCount - pr.checks.length
 
   return (
-    <List>
+    <List dense disablePadding sx={{ pl: 4, pb: 1, borderBottom: 1, borderColor: 'divider' }}>
       {pr.checks.map((check) => (
         <ListItemButton
           key={check.id}
@@ -83,8 +86,9 @@ function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
           target="_blank"
           rel="noreferrer"
           disabled={!check.url}
+          sx={{ py: 0 }}
         >
-          <ListItemIcon>
+          <ListItemIcon sx={{ minWidth: 28 }}>
             <CheckStateIcon state={check.state} />
           </ListItemIcon>
           <ListItemText
@@ -99,8 +103,9 @@ function CheckList({ pullRequest: pr }: { pullRequest: PullRequest }) {
           href={`${pr.url}/checks`}
           target="_blank"
           rel="noreferrer"
+          sx={{ py: 0 }}
         >
-          <ListItemText secondary={`ほか ${hidden} 件を GitHub で見る`} />
+          <ListItemText secondary={`ほか ${hidden} 件を GitHub で見る`} sx={{ pl: 3.5 }} />
         </ListItemButton>
       )}
     </List>
