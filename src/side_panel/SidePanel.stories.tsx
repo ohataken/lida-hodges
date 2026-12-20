@@ -137,3 +137,7 @@ export const Refreshing = meta.story({
 export const Empty = meta.story({
   args: { pullRequests: { authored: [], reviewRequested: [] } },
 })
+
+export const Failed = meta.story({
+  args: { error: 'トークンが無効か、期限が切れています。' },
+})
