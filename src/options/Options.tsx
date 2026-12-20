@@ -60,7 +60,7 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
       return <Alert severity="info">トークンはまだ保存されていません。</Alert>
     case 'checking':
       return (
-        <Alert severity="info" icon={<CircularProgress />}>
+        <Alert severity="info" icon={<CircularProgress size={20} />}>
           保存されているトークンを確かめています。
         </Alert>
       )
