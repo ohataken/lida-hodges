@@ -36,6 +36,10 @@ export const Checking = meta.story({
   args: { savedToken: { status: 'checking' } },
 })
 
+export const Saved = meta.story({
+  args: { savedToken: { status: 'valid', login: 'alice' } },
+})
+
 export const Saving = meta.story({
   args: { tokenInput: 'dummy-token', saving: true },
 })

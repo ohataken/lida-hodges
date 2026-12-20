@@ -10,6 +10,7 @@ import Typography from '@mui/material/Typography'
 type SavedToken =
   | { status: 'none' }
   | { status: 'checking' }
+  | { status: 'valid'; login: string }
 
 type OptionsProps = {
   savedToken?: SavedToken
@@ -59,6 +60,12 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
       return (
         <Alert severity="info" icon={<CircularProgress />}>
           保存されているトークンを確かめています。
+        </Alert>
+      )
+    case 'valid':
+      return (
+        <Alert severity="success">
+          @{savedToken.login} のトークンを保存しています。
         </Alert>
       )
   }
