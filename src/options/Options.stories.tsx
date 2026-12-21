@@ -10,6 +10,7 @@ const meta = preview.meta({
     layout: 'fullscreen',
   },
   args: {
+    savedToken: { status: 'none' },
     tokenInput: '',
     saving: false,
     onTokenInputChange: fn(),
@@ -29,7 +30,19 @@ const meta = preview.meta({
   },
 })
 
-export const Default = meta.story()
+export const NoToken = meta.story()
+
+export const Checking = meta.story({
+  args: { savedToken: { status: 'checking' } },
+})
+
+export const Saved = meta.story({
+  args: { savedToken: { status: 'valid', login: 'alice' } },
+})
+
+export const Invalid = meta.story({
+  args: { savedToken: { status: 'invalid', error: 'トークンが無効か、期限が切れています。' } },
+})
 
 export const Saving = meta.story({
   args: { tokenInput: 'dummy-token', saving: true },

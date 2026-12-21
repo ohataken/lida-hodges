@@ -1,11 +1,20 @@
 import type { FormEvent } from 'react'
+import Alert from '@mui/material/Alert'
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
 import Container from '@mui/material/Container'
 import Stack from '@mui/material/Stack'
 import TextField from '@mui/material/TextField'
 import Typography from '@mui/material/Typography'
 
+type SavedToken =
+  | { status: 'none' }
+  | { status: 'checking' }
+  | { status: 'valid'; login: string }
+  | { status: 'invalid'; error: string }
+
 type OptionsProps = {
+  savedToken?: SavedToken
   tokenInput: string
   saving: boolean
   saveError?: string
@@ -14,6 +23,7 @@ type OptionsProps = {
 }
 
 export function Options({
+  savedToken,
   tokenInput,
   saving,
   saveError,
@@ -26,7 +36,9 @@ export function Options({
         <Typography variant="h5" component="h1">
           GitHub のトークン
         </Typography>
+        {savedToken && <TokenStatus savedToken={savedToken} />}
         <TokenForm
+          hasToken={!!savedToken && savedToken.status !== 'none'}
           value={tokenInput}
           saving={saving}
           error={saveError}
@@ -38,7 +50,37 @@ export function Options({
   )
 }
 
+type TokenStatusProps = {
+  savedToken: SavedToken
+}
+
+function TokenStatus({ savedToken }: TokenStatusProps) {
+  switch (savedToken.status) {
+    case 'none':
+      return <Alert severity="info">トークンはまだ保存されていません。</Alert>
+    case 'checking':
+      return (
+        <Alert severity="info" icon={<CircularProgress size={20} />}>
+          保存されているトークンを確かめています。
+        </Alert>
+      )
+    case 'valid':
+      return (
+        <Alert severity="success">
+          @{savedToken.login} のトークンを保存しています。
+        </Alert>
+      )
+    case 'invalid':
+      return (
+        <Alert severity="error">
+          保存されているトークンで GitHub に接続できません。{savedToken.error}
+        </Alert>
+      )
+  }
+}
+
 type TokenFormProps = {
+  hasToken: boolean
   value: string
   saving: boolean
   error: string | undefined
@@ -46,7 +88,7 @@ type TokenFormProps = {
   onSubmit: () => void
 }
 
-function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps) {
+function TokenForm({ hasToken, value, saving, error, onChange, onSubmit }: TokenFormProps) {
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (value.trim()) onSubmit()
@@ -56,7 +98,7 @@ function TokenForm({ value, saving, error, onChange, onSubmit }: TokenFormProps)
     <Stack component="form" spacing={2} onSubmit={handleSubmit} noValidate>
       <TextField
         type="password"
-        label="トークン"
+        label={hasToken ? '新しいトークン' : 'トークン'}
         value={value}
         onChange={(event) => onChange(event.target.value)}
         autoComplete="off"
