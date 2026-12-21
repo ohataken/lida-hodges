@@ -1,3 +1,5 @@
+import { useArgs } from 'storybook/preview-api'
+import { fn } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { Options } from './Options.tsx'
 
@@ -7,6 +9,32 @@ const meta = preview.meta({
   parameters: {
     layout: 'fullscreen',
   },
+  args: {
+    tokenInput: '',
+    saving: false,
+    onTokenInputChange: fn(),
+    onSave: fn(),
+  },
+  render: function Render(args) {
+    const [, updateArgs] = useArgs()
+    return (
+      <Options
+        {...args}
+        onTokenInputChange={(tokenInput) => {
+          args.onTokenInputChange(tokenInput)
+          updateArgs({ tokenInput })
+        }}
+      />
+    )
+  },
 })
 
 export const Default = meta.story()
+
+export const Saving = meta.story({
+  args: { tokenInput: 'dummy-token', saving: true },
+})
+
+export const SaveFailed = meta.story({
+  args: { tokenInput: 'dummy-token', saveError: 'トークンが無効か、期限が切れています。' },
+})

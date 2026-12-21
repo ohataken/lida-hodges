@@ -1,5 +1,12 @@
 import { Options } from './Options.tsx'
 
 export function OptionsContainer() {
-  return <Options />
+  return (
+    <Options
+      tokenInput=""
+      saving={false}
+      onTokenInputChange={() => {}}
+      onSave={() => {}}
+    />
+  )
 }
