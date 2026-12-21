@@ -19,6 +19,7 @@ import { PullRequestItem } from './PullRequestItem.tsx'
 type SidePanelProps = {
   hasToken: boolean
   pullRequests?: PullRequests
+  error?: string
   loading: boolean
   onRefresh: () => void
   onOpenOptions: () => void
@@ -27,6 +28,7 @@ type SidePanelProps = {
 export function SidePanel({
   hasToken,
   pullRequests,
+  error,
   loading,
   onRefresh,
   onOpenOptions,
@@ -75,15 +77,30 @@ export function SidePanel({
         </Toolbar>
       </AppBar>
 
+      {error && (
+        <Alert severity="error" sx={{ m: 1.5 }}>
+          {error}
+        </Alert>
+      )}
+      {pullRequests && pullRequests.errors.length > 0 && (
+        <Alert severity="warning" sx={{ m: 1.5, whiteSpace: 'pre-line' }}>
+          一部の PR を取得できませんでした。
+          {'\n'}
+          {[...new Set(pullRequests.errors)].join('\n')}
+        </Alert>
+      )}
+
       {pullRequests ? (
         <>
           <PullRequestList title="自分の PR" pullRequests={pullRequests.authored} showAuthor={false} />
           <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} showAuthor />
         </>
       ) : (
-        <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
-          <CircularProgress />
-        </Box>
+        !error && (
+          <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+            <CircularProgress />
+          </Box>
+        )
       )}
     </>
   )

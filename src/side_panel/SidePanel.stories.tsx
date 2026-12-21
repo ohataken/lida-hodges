@@ -88,7 +88,7 @@ const reviewRequested: PullRequest[] = [
   },
 ]
 
-const pullRequests: PullRequests = { authored, reviewRequested }
+const pullRequests: PullRequests = { authored, reviewRequested, errors: [] }
 
 const meta = preview.meta({
   title: 'Screens/Side Panel',
@@ -135,5 +135,21 @@ export const Refreshing = meta.story({
 })
 
 export const Empty = meta.story({
-  args: { pullRequests: { authored: [], reviewRequested: [] } },
+  args: { pullRequests: { authored: [], reviewRequested: [], errors: [] } },
+})
+
+export const PartlyFailed = meta.story({
+  args: {
+    pullRequests: {
+      authored,
+      reviewRequested: [],
+      errors: [
+        'Resource protected by organization SAML enforcement. You must grant your Personal Access token access to this organization.',
+      ],
+    },
+  },
+})
+
+export const Failed = meta.story({
+  args: { error: 'トークンが無効か、期限が切れています。' },
 })
