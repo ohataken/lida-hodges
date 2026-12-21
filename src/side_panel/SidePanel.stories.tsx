@@ -1,4 +1,5 @@
 import Box from '@mui/material/Box'
+import { fn } from 'storybook/test'
 import preview from '../../.storybook/preview.tsx'
 import { SidePanel } from './SidePanel.tsx'
 
@@ -15,6 +16,14 @@ const meta = preview.meta({
       </Box>
     ),
   ],
+  args: {
+    hasToken: true,
+    onOpenOptions: fn(),
+  },
 })
 
 export const Default = meta.story()
+
+export const NoToken = meta.story({
+  args: { hasToken: false },
+})
