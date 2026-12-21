@@ -2,15 +2,22 @@ import Alert from '@mui/material/Alert'
 import AppBar from '@mui/material/AppBar'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
+import CircularProgress from '@mui/material/CircularProgress'
+import IconButton from '@mui/material/IconButton'
 import Toolbar from '@mui/material/Toolbar'
+import Tooltip from '@mui/material/Tooltip'
 import Typography from '@mui/material/Typography'
+import RefreshIcon from '@mui/icons-material/Refresh'
+import SettingsIcon from '@mui/icons-material/Settings'
 
 type SidePanelProps = {
   hasToken: boolean
+  loading: boolean
+  onRefresh: () => void
   onOpenOptions: () => void
 }
 
-export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
+export function SidePanel({ hasToken, loading, onRefresh, onOpenOptions }: SidePanelProps) {
   if (!hasToken) {
     return (
       <Box sx={{ p: 2 }}>
@@ -30,11 +37,28 @@ export function SidePanel({ hasToken, onOpenOptions }: SidePanelProps) {
 
   return (
     <>
-      <AppBar>
-        <Toolbar>
-          <Typography component="h1">
+      <AppBar
+        position="sticky"
+        color="default"
+        elevation={0}
+        sx={{ borderBottom: 1, borderColor: 'divider' }}
+      >
+        <Toolbar variant="dense" disableGutters sx={{ px: 1.5, gap: 0.5 }}>
+          <Typography variant="subtitle1" component="h1" noWrap sx={{ flexGrow: 1, fontWeight: 600 }}>
             Pull requests
           </Typography>
+          <Tooltip title="今すぐ更新">
+            <span>
+              <IconButton size="small" onClick={onRefresh} disabled={loading} aria-label="今すぐ更新">
+                {loading ? <CircularProgress size={18} /> : <RefreshIcon fontSize="small" />}
+              </IconButton>
+            </span>
+          </Tooltip>
+          <Tooltip title="設定">
+            <IconButton size="small" onClick={onOpenOptions} aria-label="設定">
+              <SettingsIcon fontSize="small" />
+            </IconButton>
+          </Tooltip>
         </Toolbar>
       </AppBar>
     </>
