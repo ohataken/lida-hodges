@@ -77,8 +77,8 @@ export function SidePanel({
 
       {pullRequests ? (
         <>
-          <PullRequestList title="自分の PR" pullRequests={pullRequests.authored} />
-          <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} />
+          <PullRequestList title="自分の PR" pullRequests={pullRequests.authored} showAuthor={false} />
+          <PullRequestList title="レビュー依頼" pullRequests={pullRequests.reviewRequested} showAuthor />
         </>
       ) : (
         <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
@@ -92,9 +92,10 @@ export function SidePanel({
 type PullRequestListProps = {
   title: string
   pullRequests: PullRequest[]
+  showAuthor: boolean
 }
 
-function PullRequestList({ title, pullRequests }: PullRequestListProps) {
+function PullRequestList({ title, pullRequests, showAuthor }: PullRequestListProps) {
   return (
     <List
       dense
@@ -111,7 +112,7 @@ function PullRequestList({ title, pullRequests }: PullRequestListProps) {
         </ListItem>
       ) : (
         pullRequests.map((pr) => (
-          <PullRequestItem key={pr.id} pullRequest={pr} />
+          <PullRequestItem key={pr.id} pullRequest={pr} showAuthor={showAuthor} />
         ))
       )}
     </List>
