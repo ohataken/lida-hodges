@@ -20,6 +20,7 @@ type OptionsProps = {
   saveError?: string
   onTokenInputChange: (value: string) => void
   onSave: () => void
+  onRemove: () => void
 }
 
 export function Options({
@@ -29,6 +30,7 @@ export function Options({
   saveError,
   onTokenInputChange,
   onSave,
+  onRemove,
 }: OptionsProps) {
   return (
     <Container maxWidth="sm" sx={{ py: 4 }}>
@@ -36,7 +38,7 @@ export function Options({
         <Typography variant="h5" component="h1">
           GitHub のトークン
         </Typography>
-        {savedToken && <TokenStatus savedToken={savedToken} />}
+        {savedToken && <TokenStatus savedToken={savedToken} onRemove={onRemove} />}
         <TokenForm
           hasToken={!!savedToken && savedToken.status !== 'none'}
           value={tokenInput}
@@ -52,9 +54,16 @@ export function Options({
 
 type TokenStatusProps = {
   savedToken: SavedToken
+  onRemove: () => void
 }
 
-function TokenStatus({ savedToken }: TokenStatusProps) {
+function TokenStatus({ savedToken, onRemove }: TokenStatusProps) {
+  const removeButton = (
+    <Button color="inherit" size="small" onClick={onRemove}>
+      削除
+    </Button>
+  )
+
   switch (savedToken.status) {
     case 'none':
       return <Alert severity="info">トークンはまだ保存されていません。</Alert>
@@ -66,13 +75,13 @@ function TokenStatus({ savedToken }: TokenStatusProps) {
       )
     case 'valid':
       return (
-        <Alert severity="success">
+        <Alert severity="success" action={removeButton}>
           @{savedToken.login} のトークンを保存しています。
         </Alert>
       )
     case 'invalid':
       return (
-        <Alert severity="error">
+        <Alert severity="error" action={removeButton}>
           保存されているトークンで GitHub に接続できません。{savedToken.error}
         </Alert>
       )

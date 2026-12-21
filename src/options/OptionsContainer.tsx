@@ -8,6 +8,7 @@ export function OptionsContainer() {
       saving={false}
       onTokenInputChange={() => {}}
       onSave={() => {}}
+      onRemove={() => {}}
     />
   )
 }
